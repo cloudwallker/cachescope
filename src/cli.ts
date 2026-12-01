@@ -18,6 +18,7 @@ const usage = `CacheScope 0.1.0
     [--json] [--html report.html] [--output-json report.json] [--overwrite]
   cachescope demo [dynamic-key|lockfile-path|path-change|restore-only|package-cache]
     [--json] [--html report.html] [--output-json report.json] [--locale zh-CN|en]
+  cachescope --list-demos
   cachescope --version | --help
 退出码 / Exit codes: 0 facts, 1 confirmed problem, 2 pending, 3 input/output failure.
 `;
@@ -120,6 +121,9 @@ export async function runCli(args: string[]): Promise<number> {
     guardStream(process.stdout);
     guardStream(process.stderr);
     try {
+        if (args.length === 1 && args[0] === '--list-demos') {
+            return await writeStandard(process.stdout, JSON.stringify(demos) + '\n') ? 0 : stdoutFailure();
+        }
         const parsed = parse([...args]);
         if (!parsed.ok)
             return error(parsed.diagnostics, wantsJson);

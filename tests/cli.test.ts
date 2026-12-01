@@ -67,3 +67,9 @@ test('CLI version and locale retain report facts', () => {
     const b = cli('demo', '--json', '--locale', 'zh-CN');
     assert.deepEqual(JSON.parse(a.stdout), JSON.parse(b.stdout));
 });
+
+test('discover all packaged demo names', () => {
+    const result = cli('--list-demos');
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout), ['dynamic-key', 'lockfile-path', 'path-change', 'restore-only', 'package-cache']);
+});
