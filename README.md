@@ -112,3 +112,5 @@ npm pack --ignore-scripts
 The browser test uses Playwright Chromium. Install its browser with `npx playwright install chromium`, or set `CACHESCOPE_BROWSER` to an installed Chrome executable. The local verification used Windows, Node 24.15.0, and Chrome with networking disabled. [Support status](SUPPORT.md) distinguishes executed checks from the proposed CI matrix. See [contribution guidance](CONTRIBUTING.md), [security guidance](SECURITY.md), and [third-party notices](THIRD_PARTY_LICENSES.md).
 
 MIT © cloudwallker.
+
+Use `cachescope --list-demos` to discover all packaged cache investigation scenarios as a machine-readable JSON array.

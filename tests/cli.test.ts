@@ -77,3 +77,9 @@ test('CLI emits finding-code counts with the original diagnosis exit status', ()
     assert.deepEqual(JSON.parse(codes.stdout), expected);
     assert.equal(cli('demo', 'dynamic-key', '--codes', '--json').status, 3);
 });
+
+test('discover all packaged demo names', () => {
+    const result = cli('--list-demos');
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout), ['dynamic-key', 'lockfile-path', 'path-change', 'restore-only', 'package-cache']);
+});
