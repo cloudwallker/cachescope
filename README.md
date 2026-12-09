@@ -33,6 +33,8 @@ node dist/cli.js demo package-cache --html packages.html
 
 `demo` defaults to `dynamic-key`. Demos read the packaged workflow, both logs and context through the same loader and rules as your inputs.
 
+Use `cachescope demo dynamic-key --codes` to emit a JSON count for each finding code. Scripts can compare recurring diagnoses across runs while retaining the original diagnostic exit status.
+
 ## Analyze your files
 
 ```sh

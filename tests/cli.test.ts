@@ -67,3 +67,13 @@ test('CLI version and locale retain report facts', () => {
     const b = cli('demo', '--json', '--locale', 'zh-CN');
     assert.deepEqual(JSON.parse(a.stdout), JSON.parse(b.stdout));
 });
+
+test('CLI emits finding-code counts with the original diagnosis exit status', () => {
+    const full = cli('demo', 'dynamic-key', '--json');
+    const codes = cli('demo', 'dynamic-key', '--codes');
+    assert.equal(codes.status, full.status);
+    const expected: Record<string, number> = {};
+    for (const finding of JSON.parse(full.stdout).findings) expected[finding.code] = (expected[finding.code] ?? 0) + 1;
+    assert.deepEqual(JSON.parse(codes.stdout), expected);
+    assert.equal(cli('demo', 'dynamic-key', '--codes', '--json').status, 3);
+});

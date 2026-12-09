@@ -33,6 +33,8 @@ node dist/cli.js demo package-cache --html packages.html
 
 省略案例名时默认为 `dynamic-key`。案例读取随包分发的真实合成 workflow、双日志和 context，经过与用户文件相同的 loader 和规则计算。
 
+用 `cachescope demo dynamic-key --codes` 获取按诊断代码统计的 JSON，便于跨运行比较重复问题，退出码仍反映原分析结果。
+
 ## 分析自己的文件
 
 ```sh
