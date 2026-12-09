@@ -33,6 +33,8 @@ node dist/cli.js demo package-cache --html packages.html
 
 省略案例名时默认为 `dynamic-key`。案例读取随包分发的真实合成 workflow、双日志和 context，经过与用户文件相同的 loader 和规则计算。
 
+用 `cachescope demo dynamic-key --codes` 获取按诊断代码统计的 JSON，便于跨运行比较重复问题，退出码仍反映原分析结果。
+
 ## 分析自己的文件
 
 ```sh
@@ -110,3 +112,5 @@ npm pack --ignore-scripts
 浏览器测试使用 Playwright Chromium，可用 `npx playwright install chromium` 安装，或通过 `CACHESCOPE_BROWSER` 指定已有 Chrome。当前本机已在 Windows、Node 24.15.0 和断网 Chrome 验证。[支持状态](SUPPORT.md) 区分实际运行结果与待执行 CI 平台。另见[贡献](CONTRIBUTING.md)、[安全](SECURITY.md)和[第三方许可](THIRD_PARTY_LICENSES.md)。
 
 MIT © cloudwallker。
+
+使用 `cachescope --list-demos` 可以读取内置缓存排查场景的 JSON 名称列表，再传给 `demo` 命令。

@@ -33,6 +33,8 @@ node dist/cli.js demo package-cache --html packages.html
 
 `demo` defaults to `dynamic-key`. Demos read the packaged workflow, both logs and context through the same loader and rules as your inputs.
 
+Use `cachescope demo dynamic-key --codes` to emit a JSON count for each finding code. Scripts can compare recurring diagnoses across runs while retaining the original diagnostic exit status.
+
 ## Analyze your files
 
 ```sh
@@ -110,3 +112,5 @@ npm pack --ignore-scripts
 The browser test uses Playwright Chromium. Install its browser with `npx playwright install chromium`, or set `CACHESCOPE_BROWSER` to an installed Chrome executable. The local verification used Windows, Node 24.15.0, and Chrome with networking disabled. [Support status](SUPPORT.md) distinguishes executed checks from the proposed CI matrix. See [contribution guidance](CONTRIBUTING.md), [security guidance](SECURITY.md), and [third-party notices](THIRD_PARTY_LICENSES.md).
 
 MIT © cloudwallker.
+
+Use `cachescope --list-demos` to discover all packaged cache investigation scenarios as a machine-readable JSON array.
