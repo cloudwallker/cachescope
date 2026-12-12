@@ -14,7 +14,7 @@ const demos = ['dynamic-key', 'lockfile-path', 'path-change', 'restore-only', 'p
 const usage = `CacheScope 0.1.0
   cachescope --workflow workflow.yml --run-a run-a.txt --run-b run-b.txt
     [--context context.json] [--cache-list cache-list.json]
-    [--codes] [--job JOB] [--step STEP_ID_OR_STABLE_REF] [--locale zh-CN|en]
+    [--codes [--kind fact|problem|pending]] [--job JOB] [--step STEP_ID_OR_STABLE_REF] [--locale zh-CN|en]
     [--json] [--html report.html] [--output-json report.json] [--overwrite]
   cachescope demo [dynamic-key|lockfile-path|path-change|restore-only|package-cache]
     [--json] [--html report.html] [--output-json report.json] [--locale zh-CN|en]
@@ -40,7 +40,7 @@ function parse(args: string[]): Result<Options> {
             return fail('DEMO_INVALID');
     }
     const flags = new Set(['--codes', '--json', '--overwrite', '--version', '--help']);
-    const pairs = new Set(['--workflow', '--run-a', '--run-b', '--context', '--cache-list', '--job', '--step', '--locale', '--html', '--output-json']);
+    const pairs = new Set(['--kind', '--workflow', '--run-a', '--run-b', '--context', '--cache-list', '--job', '--step', '--locale', '--html', '--output-json']);
     for (let i = 0; i < args.length; i++) {
         const k = args[i]!;
         if (values.has(k) || !flags.has(k) && !pairs.has(k))
@@ -62,6 +62,9 @@ function parse(args: string[]): Result<Options> {
     const locale = values.get('--locale') ?? 'zh-CN';
     if (locale !== 'zh-CN' && locale !== 'en')
         return fail('LOCALE_INVALID');
+    const kind = values.get('--kind');
+    if (kind !== undefined && (!values.has('--codes') || !['fact', 'problem', 'pending'].includes(kind)))
+        return fail('CLI_OPTIONS_INVALID');
     if (values.has('--codes') && values.has('--json')) return fail('CLI_OPTIONS_INVALID');
     if (values.has('--overwrite') && !values.has('--html') && !values.has('--output-json'))
         return fail('OVERWRITE_REQUIRES_OUTPUT');
@@ -167,8 +170,11 @@ export async function runCli(args: string[]): Promise<number> {
         let stdout = o.json ? json + '\n' : summary;
         if (v.has('--codes')) {
             const counts = new Map<string, number>();
-            for (const finding of report.findings)
+            const kind = v.get('--kind');
+            for (const finding of report.findings) {
+                if (kind && finding.kind !== kind) continue;
                 counts.set(finding.code, (counts.get(finding.code) ?? 0) + 1);
+            }
             stdout = JSON.stringify(Object.fromEntries([...counts].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0))) + '\n';
         }
         const requests: OutputRequest[] = [], payloads: OutputPayload[] = [];

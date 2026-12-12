@@ -83,3 +83,18 @@ test('discover all packaged demo names', () => {
     assert.equal(result.status, 0, result.stderr);
     assert.deepEqual(JSON.parse(result.stdout), ['dynamic-key', 'lockfile-path', 'path-change', 'restore-only', 'package-cache']);
 });
+
+test('code counts filter by finding kind without changing diagnosis', () => {
+    const full = cli('demo', 'dynamic-key', '--json');
+    for (const kind of ['problem', 'pending', 'fact']) {
+        const codes = cli('demo', 'dynamic-key', '--codes', '--kind', kind);
+        assert.equal(codes.status, full.status);
+        const expected: Record<string, number> = {};
+        for (const f of JSON.parse(full.stdout).findings) {
+            if (f.kind === kind) expected[f.code] = (expected[f.code] ?? 0) + 1;
+        }
+        assert.deepEqual(JSON.parse(codes.stdout), expected);
+    }
+    assert.equal(cli('demo', '--codes', '--kind', 'bad').status, 3);
+    assert.equal(cli('demo', '--kind', 'problem').status, 3);
+});

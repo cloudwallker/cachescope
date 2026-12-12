@@ -114,3 +114,5 @@ The browser test uses Playwright Chromium. Install its browser with `npx playwri
 MIT © cloudwallker.
 
 Use `cachescope --list-demos` to discover all packaged cache investigation scenarios as a machine-readable JSON array.
+
+Use `cachescope demo dynamic-key --codes --kind pending` to count only unresolved findings. Choose `fact`, `problem` or `pending`. The full report and exit status still cover all findings.

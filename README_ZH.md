@@ -114,3 +114,5 @@ npm pack --ignore-scripts
 MIT © cloudwallker。
 
 使用 `cachescope --list-demos` 可以读取内置缓存排查场景的 JSON 名称列表，再传给 `demo` 命令。
+
+用 `cachescope demo dynamic-key --codes --kind pending` 单独统计待确认项。可选 `fact`（事实）、`problem`（问题）、`pending`（待确认），完整报告与退出码仍覆盖所有诊断。
