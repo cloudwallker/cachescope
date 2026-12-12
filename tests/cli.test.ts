@@ -98,3 +98,19 @@ test('code counts filter by finding kind without changing diagnosis', () => {
     assert.equal(cli('demo', '--codes', '--kind', 'bad').status, 3);
     assert.equal(cli('demo', '--kind', 'problem').status, 3);
 });
+
+test('count the findings blocked by each kind of missing evidence', () => {
+    const full = cli('demo', 'dynamic-key', '--json');
+    const expected: Record<string, number> = {};
+    for (const finding of JSON.parse(full.stdout).findings) {
+        if (finding.kind !== 'pending') continue;
+        for (const code of new Set<string>(finding.missingEvidence.map((m: {code: string}) => m.code))) {
+            expected[code] = (expected[code] ?? 0) + 1;
+        }
+    }
+    assert.ok(Object.keys(expected).length);
+    const result = cli('demo', 'dynamic-key', '--codes', '--missing', '--kind', 'pending');
+    assert.equal(result.status, full.status);
+    assert.deepEqual(JSON.parse(result.stdout), expected);
+    assert.equal(cli('demo', 'dynamic-key', '--missing').status, 3);
+});

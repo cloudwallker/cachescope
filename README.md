@@ -116,3 +116,5 @@ MIT © cloudwallker.
 Use `cachescope --list-demos` to discover all packaged cache investigation scenarios as a machine-readable JSON array.
 
 Use `cachescope demo dynamic-key --codes --kind pending` to count only unresolved findings. Choose `fact`, `problem` or `pending`. The full report and exit status still cover all findings.
+
+`--codes --missing --kind pending` counts how many pending findings need each type of evidence. The same code counts once per finding, even across multiple runs.

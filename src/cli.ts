@@ -14,7 +14,7 @@ const demos = ['dynamic-key', 'lockfile-path', 'path-change', 'restore-only', 'p
 const usage = `CacheScope 0.1.0
   cachescope --workflow workflow.yml --run-a run-a.txt --run-b run-b.txt
     [--context context.json] [--cache-list cache-list.json]
-    [--codes [--kind fact|problem|pending]] [--job JOB] [--step STEP_ID_OR_STABLE_REF] [--locale zh-CN|en]
+    [--codes [--missing] [--kind fact|problem|pending]] [--job JOB] [--step STEP_ID_OR_STABLE_REF] [--locale zh-CN|en]
     [--json] [--html report.html] [--output-json report.json] [--overwrite]
   cachescope demo [dynamic-key|lockfile-path|path-change|restore-only|package-cache]
     [--json] [--html report.html] [--output-json report.json] [--locale zh-CN|en]
@@ -39,7 +39,7 @@ function parse(args: string[]): Result<Options> {
         if (!demos.includes(demo))
             return fail('DEMO_INVALID');
     }
-    const flags = new Set(['--codes', '--json', '--overwrite', '--version', '--help']);
+    const flags = new Set(['--codes', '--missing', '--json', '--overwrite', '--version', '--help']);
     const pairs = new Set(['--kind', '--workflow', '--run-a', '--run-b', '--context', '--cache-list', '--job', '--step', '--locale', '--html', '--output-json']);
     for (let i = 0; i < args.length; i++) {
         const k = args[i]!;
@@ -65,6 +65,7 @@ function parse(args: string[]): Result<Options> {
     const kind = values.get('--kind');
     if (kind !== undefined && (!values.has('--codes') || !['fact', 'problem', 'pending'].includes(kind)))
         return fail('CLI_OPTIONS_INVALID');
+    if (values.has('--missing') && !values.has('--codes')) return fail('CLI_OPTIONS_INVALID');
     if (values.has('--codes') && values.has('--json')) return fail('CLI_OPTIONS_INVALID');
     if (values.has('--overwrite') && !values.has('--html') && !values.has('--output-json'))
         return fail('OVERWRITE_REQUIRES_OUTPUT');
@@ -173,7 +174,10 @@ export async function runCli(args: string[]): Promise<number> {
             const kind = v.get('--kind');
             for (const finding of report.findings) {
                 if (kind && finding.kind !== kind) continue;
-                counts.set(finding.code, (counts.get(finding.code) ?? 0) + 1);
+                const keys = v.has('--missing')
+                    ? new Set(finding.missingEvidence.map(item => item.code))
+                    : [finding.code];
+                for (const key of keys) counts.set(key, (counts.get(key) ?? 0) + 1);
             }
             stdout = JSON.stringify(Object.fromEntries([...counts].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0))) + '\n';
         }
