@@ -114,3 +114,16 @@ test('count the findings blocked by each kind of missing evidence', () => {
     assert.deepEqual(JSON.parse(result.stdout), expected);
     assert.equal(cli('demo', 'dynamic-key', '--missing').status, 3);
 });
+
+test('pending checklist retains diagnosis and excludes resolved evidence', () => {
+    const full = cli('demo', 'dynamic-key', '--json');
+    const result = cli('demo', 'dynamic-key', '--pending');
+    assert.equal(result.status, full.status);
+    const pending = JSON.parse(full.stdout).findings.filter((f: any) => f.kind === 'pending');
+    assert.ok(pending.length);
+    assert.deepEqual(JSON.parse(result.stdout), pending.map((f: any) => ({
+        stepRef: f.stepRef, code: f.code, missingEvidence: f.missingEvidence,
+    })));
+    assert.equal(cli('demo', '--pending', '--codes').status, 3);
+    assert.equal(cli('demo', '--pending', '--json').status, 3);
+});

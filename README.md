@@ -118,3 +118,7 @@ Use `cachescope --list-demos` to discover all packaged cache investigation scena
 Use `cachescope demo dynamic-key --codes --kind pending` to count only unresolved findings. Choose `fact`, `problem` or `pending`. The full report and exit status still cover all findings.
 
 `--codes --missing --kind pending` counts how many pending findings need each type of evidence. The same code counts once per finding, even across multiple runs.
+
+## Collect missing evidence
+
+Run `cachescope demo dynamic-key --pending` or add `--pending` to a file analysis to produce a JSON checklist of pending findings. Each item identifies the step, diagnostic code and missing evidence. An empty list means no pending findings. Confirmed problems still affect the exit code. Choose one of `--pending`, `--codes` and `--json`.

@@ -118,3 +118,7 @@ MIT © cloudwallker。
 用 `cachescope demo dynamic-key --codes --kind pending` 单独统计待确认项。可选 `fact`（事实）、`problem`（问题）、`pending`（待确认），完整报告与退出码仍覆盖所有诊断。
 
 使用 `--codes --missing --kind pending` 按缺失证据类型统计受影响的待确认项。同一诊断在多次运行中缺少同种证据只计一次。
+
+## 收集缺失证据
+
+运行 `cachescope demo dynamic-key --pending`，或在分析本地文件时加入 `--pending`，即可获得 JSON 待确认清单，含步骤标识、诊断代码和缺失证据。空列表仅表示没有待确认项，已确认的问题仍会影响退出码。`--pending`、`--codes` 和 `--json` 三选一。
