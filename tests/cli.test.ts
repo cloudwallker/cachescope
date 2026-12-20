@@ -127,3 +127,21 @@ test('pending checklist retains diagnosis and excludes resolved evidence', () =>
     assert.equal(cli('demo', '--pending', '--codes').status, 3);
     assert.equal(cli('demo', '--pending', '--json').status, 3);
 });
+
+test('step checklist covers every selected cache step, keeping exit status and unique evidence gaps', () => {
+    const full = cli('demo', 'dynamic-key', '--json');
+    const report = JSON.parse(full.stdout);
+    const steps = cli('demo', 'dynamic-key', '--steps');
+    assert.equal(steps.status, full.status);
+    const rows = JSON.parse(steps.stdout);
+    assert.ok(rows.length);
+    assert.deepEqual(rows.map((r: any) => r.stepRef), report.stepViews.map((s: any) => s.stepRef));
+    for (const row of rows) {
+        const findings = report.findings.filter((f: any) => f.stepRef === row.stepRef);
+        for (const kind of ['problem', 'pending', 'fact'])
+            assert.equal(row.counts[kind], findings.filter((f: any) => f.kind === kind).length);
+        const gaps = findings.flatMap((f: any) => f.missingEvidence.map((m: any) => m.code));
+        assert.deepEqual(row.missing, [...new Set(gaps)].sort());
+    }
+    for (const flag of ['--codes', '--json', '--pending']) assert.equal(cli('demo', '--steps', flag).status, 3);
+});

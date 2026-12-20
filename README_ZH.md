@@ -122,3 +122,7 @@ MIT © cloudwallker。
 ## 收集缺失证据
 
 运行 `cachescope demo dynamic-key --pending`，或在分析本地文件时加入 `--pending`，即可获得 JSON 待确认清单，含步骤标识、诊断代码和缺失证据。空列表仅表示没有待确认项，已确认的问题仍会影响退出码。`--pending`、`--codes` 和 `--json` 三选一。
+
+## 按步骤补齐证据
+
+`cachescope demo dynamic-key --steps` 按报告顺序输出所选步骤的 JSON 数组。先按事实、问题和待确认数量判断排查优先级，再按每一步去重后的缺失证据代码补采。输出省略日志原文，保留原诊断退出码。
